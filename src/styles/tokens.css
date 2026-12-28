@@ -1,32 +1,44 @@
 /* =============================================================================
  * [MODULE_NAME]: tokens.css
  * [SYSTEM]: portfolio-web
- * [DOMAIN]: Web / Design System Tokens
- * [INTENT]: Define technical editorial typography, spacing, and dual-theme tokens
+ * [DOMAIN]: Web / BrandBook v2.1.0 Design System Tokens
+ * [INTENT]: Define Warm Obsidian, Graphite, Ivory, and Crimson editorial tokens
  * [ARCHITECTURE]: Native CSS Custom Properties (Zero Framework)
  * [VISIBILITY]: public
  * ============================================================================= */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  /* Surface & Ink Tokens — Light Editorial Default */
-  --bg: #f8f9fa;
-  --bg-elevated: #ffffff;
-  --bg-subtle: #eff2f5;
-  --ink: #11161d;
-  --ink-secondary: #3b4654;
-  --ink-muted: #5a6675;
-  --border: #d7dee6;
-  --border-strong: #9fb0c2;
-  --accent: #0f4c81;
-  --accent-hover: #0a355c;
-  --accent-soft: #e6f0f8;
-  --signal: #0b6e4f;
-  --signal-soft: #e6f4ef;
+  /* Canvas & Surfaces */
+  --bg-obsidian: #0D0C0C;
+  --bg-obsidian-elevated: #121010;
+  --bg-graphite: #171515;
 
-  /* Typography */
-  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  /* Borders & Neutrals */
+  --border-hairline: #2A2625;
+  --border-muted: #443E3B;
+  --text-ivory: #EDE6DA;
+  --text-ivory-dim: #D9D0C3;
+  --text-stone: #9E958C;
+
+  /* Signature Accents */
+  --accent-seal: #8C1D24;
+  --accent-signal: #C92A35;
+  --accent-signal-glow: rgba(201, 42, 53, 0.16);
+
+  /* Reserved Spectral Tokens (Future Phase 3C) */
+  --spectral-indigo: #321E42;
+  --spectral-amber: #B25010;
+  --spectral-cyan: #146B73;
+
+  /* Motion */
+  --ease-hardware: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 140ms var(--ease-hardware);
+
+  /* Hybrid Editorial Typography (Self-Hosted @fontsource) */
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
 
   /* Fluid Type Scale */
@@ -53,22 +65,4 @@
   /* Geometry */
   --radius-sm: 4px;
   --radius-md: 8px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1016;
-    --bg-elevated: #131922;
-    --bg-subtle: #18202c;
-    --ink: #e9eef5;
-    --ink-secondary: #bcc7d6;
-    --ink-muted: #8a99ad;
-    --border: #253142;
-    --border-strong: #415570;
-    --accent: #68b0f0;
-    --accent-hover: #90c8f8;
-    --accent-soft: #152538;
-    --signal: #4fd1a5;
-    --signal-soft: #122a24;
-  }
 }

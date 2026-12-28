@@ -18,7 +18,7 @@ const { project } = Astro.props;
 const indexLabel = String(project.data.order).padStart(2, '0');
 ---
 
-<article class="card">
+<article class="card card-modular">
   <div class="card-meta">
     <span class="index-num">CASE STUDY {indexLabel}</span>
     <span class="badge">{project.data.statusBadge}</span>
