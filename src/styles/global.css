@@ -271,6 +271,23 @@ code {
   margin-bottom: var(--space-6);
 }
 
+.section-header h2,
+.section > .container > h2 {
+  position: relative;
+  padding-bottom: 0.65rem;
+}
+
+.section-header h2::after,
+.section > .container > h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 2px;
+  background-color: var(--accent-signal);
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -279,6 +296,11 @@ code {
   letter-spacing: 0.08em;
   color: var(--text-stone);
   margin: 0;
+}
+
+.eyebrow-prefix {
+  color: var(--accent-signal);
+  font-weight: 500;
 }
 
 /* Hero */
@@ -510,10 +532,17 @@ code {
 .tag-list li {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--text-stone);
-  border: 1px solid var(--border-hairline);
-  padding: 0.15rem 0.5rem;
+  background-color: #1E1B1B;
+  color: var(--text-ivory-dim);
+  border: 1px solid var(--border-muted);
+  padding: 0.2rem 0.55rem;
   border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tag-list li:hover {
+  border-color: var(--accent-signal);
+  color: var(--text-ivory);
 }
 
 /* Prose / Markdown Rendering */
