@@ -1,0 +1,209 @@
+---
+// =============================================================================
+// [MODULE_NAME]: index.astro
+// [SYSTEM]: portfolio-web
+// [DOMAIN]: Web / Primary Landing Surface
+// [INTENT]: Render Hero, Curated Case Studies, Barbell Philosophy, and Contact
+// [ARCHITECTURE]: Astro Static Zero-JS Page
+// [VISIBILITY]: public
+// =============================================================================
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseStudyCard from '../components/CaseStudyCard.astro';
+import {
+  buildPersonJsonLd,
+  getPublicProfile,
+  getPublicProjects,
+  getPublicThesis,
+} from '../lib/content';
+
+const [profile, projects, thesisItems] = await Promise.all([
+  getPublicProfile(),
+  getPublicProjects(),
+  getPublicThesis(),
+]);
+
+const personJsonLd = buildPersonJsonLd(profile, projects);
+const websiteJsonLd = {
+  '@context': 'https://schema.org' as const,
+  '@type': 'WebSite',
+  name: `${profile.name} — Systems & Applied AI Engineer`,
+  description: profile.positioningThesis,
+  author: {
+    '@type': 'Person',
+    name: profile.name,
+    alternateName: profile.moniker,
+  },
+};
+
+const cvHref =
+  profile.cvUrl ??
+  `mailto:${profile.email}?subject=${encodeURIComponent('CV (PDF) Request — Mauricio Santamaría Lango')}`;
+---
+
+<BaseLayout
+  title={`${profile.name} — Systems & Applied AI Engineer`}
+  description={profile.subHeadline}
+  profile={profile}
+  currentPath="/"
+  jsonLd={[personJsonLd, websiteJsonLd]}
+>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <p class="eyebrow">Systems &amp; Applied AI Engineering // {profile.moniker}</p>
+      <h1 id="hero-heading">{profile.headline}</h1>
+      <p class="hero-sub">{profile.subHeadline}</p>
+      <p>{profile.valueProposition}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#case-studies">Read Case Studies</a>
+        <a class="btn btn-secondary" href={cvHref}>
+          {profile.cvUrl ? 'Download CV (PDF)' : 'Request CV (PDF)'}
+        </a>
+        <a class="btn btn-mono" href="/llms.txt">Agent Interface (/llms.txt)</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="case-studies" class="section" aria-labelledby="case-studies-heading">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">01 // Curated Production &amp; Architecture Audits</p>
+        <h2 id="case-studies-heading">Audited Systems &amp; Case Studies</h2>
+        <p>
+          Selected enterprise operations systems, local-first commercial software, and rapid
+          real-time AI deliverables—documented with verified metrics and explicit scope boundaries.
+        </p>
+      </div>
+
+      <div class="stack-list">
+        {projects.map((project) => <CaseStudyCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="philosophy" class="section" aria-labelledby="philosophy-heading">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">02 // Barbell Model &amp; Active Lab</p>
+        <h2 id="philosophy-heading">Engineering Philosophy &amp; Barbell Profile</h2>
+        <p>{profile.positioningThesis}</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: var(--space-5);">
+        {
+          profile.barbellPillars.map((pillar) => (
+            <article class="card">
+              <span class="index-num">{pillar.engine}</span>
+              <h3>{pillar.title}</h3>
+              <p style="margin-bottom: 0;">{pillar.focus}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="grid-2">
+        {
+          thesisItems.map((item) => (
+            <article class="card">
+              <div class="card-meta">
+                <span class="badge badge-signal">{item.data.statusBadge}</span>
+              </div>
+              <h3>
+                <a href={`/thesis/#${item.slug}`}>{item.data.title}</a>
+              </h3>
+              <p>{item.data.summary}</p>
+              <ul class="tag-list" aria-label="Topics">
+                {item.data.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <div style="margin-top: var(--space-5);">
+        <a class="btn btn-secondary" href="/thesis/">
+          Read Full Engineering Thesis &amp; LatiCore Lab &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">03 // Background, Direct Contact &amp; Dual-Surface Index</p>
+        <h2 id="contact-heading">About, Contact &amp; Agent Surfaces</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Background &amp; Direct Contact</h3>
+          <p>{profile.bio}</p>
+          <p class="footer-note">
+            Education: {profile.education} &middot; Languages: {profile.languages.join(' / ')}
+          </p>
+
+          <div class="hero-actions" style="margin-top: var(--space-2);">
+            <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <a class="btn btn-secondary" href={cvHref}>
+              {profile.cvUrl ? 'CV (PDF)' : 'Request CV (PDF)'}
+            </a>
+            {
+              profile.githubUrl && (
+                <a class="btn btn-secondary" href={profile.githubUrl} rel="noopener noreferrer">
+                  GitHub
+                </a>
+              )
+            }
+            {
+              profile.linkedinUrl && (
+                <a class="btn btn-secondary" href={profile.linkedinUrl} rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              )
+            }
+          </div>
+          <p class="footer-note">{profile.cvRequestNote}</p>
+        </article>
+
+        <article class="card">
+          <h3>Agent-Native Machine Surfaces</h3>
+          <p>
+            Every public page and static machine endpoint on this site compiles from a single
+            Fail-Closed Astro Content Collection schema so human prose and agent feeds never drift.
+          </p>
+
+          <table class="surface-table">
+            <thead>
+              <tr>
+                <th scope="col">Endpoint</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="/llms.txt"><code>/llms.txt</code></a></td>
+                <td>Concise site map, positioning, and Phase 1.1 MCP hook.</td>
+              </tr>
+              <tr>
+                <td><a href="/llms-full.txt"><code>/llms-full.txt</code></a></td>
+                <td>Full plain-text technical dossier of all public entries.</td>
+              </tr>
+              <tr>
+                <td><a href="/api/profile.json"><code>/api/profile.json</code></a></td>
+                <td>Structured JSON profile and Barbell engineering pillars.</td>
+              </tr>
+              <tr>
+                <td><a href="/api/projects.json"><code>/api/projects.json</code></a></td>
+                <td>Structured JSON case studies, verified metrics, and stacks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

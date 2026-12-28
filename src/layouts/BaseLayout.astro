@@ -1,0 +1,108 @@
+---
+// =============================================================================
+// [MODULE_NAME]: BaseLayout.astro
+// [SYSTEM]: portfolio-web
+// [DOMAIN]: Web / Semantic Document Shell
+// [INTENT]: Provide accessible HTML5 landmark structure, OG tags, and JSON-LD
+// [ARCHITECTURE]: Astro Static Zero-JS Layout
+// [VISIBILITY]: public
+// =============================================================================
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+import type { JsonLdObject, ProfileEntry } from '../lib/content';
+
+export interface Props {
+  title: string;
+  description: string;
+  profile: ProfileEntry['data'];
+  currentPath: string;
+  jsonLd: JsonLdObject | readonly JsonLdObject[];
+}
+
+const { title, description, profile, currentPath, jsonLd } = Astro.props;
+const structuredData = JSON.stringify(jsonLd);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="/llms.txt"
+      title="Agent-Native Site Manifest (llms.txt)"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      href="/api/profile.json"
+      title="Structured Profile Endpoint"
+    />
+    <script type="application/ld+json" set:html={structuredData} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="/">
+          <span>{profile.name}</span>
+          <span class="brand-moniker">// {profile.moniker}</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>
+            Overview
+          </a>
+          <a
+            href="/#case-studies"
+            aria-current={currentPath.startsWith('/projects') ? 'page' : undefined}
+          >
+            Case Studies
+          </a>
+          <a
+            href="/thesis/"
+            aria-current={currentPath.startsWith('/thesis') ? 'page' : undefined}
+          >
+            Thesis &amp; Lab
+          </a>
+          <a href="/#contact">Contact</a>
+          <a class="agent-pill" href="/llms.txt" title="Machine-readable agent manifest">
+            /llms.txt
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">
+          {profile.name} ({profile.moniker}) &middot; Dual-Surface Static Build &middot; 0 KB Client JS
+        </p>
+        <div class="footer-links" aria-label="Agent-native endpoints">
+          <a href="/llms.txt">/llms.txt</a>
+          <a href="/llms-full.txt">/llms-full.txt</a>
+          <a href="/api/profile.json">/api/profile.json</a>
+          <a href="/api/projects.json">/api/projects.json</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

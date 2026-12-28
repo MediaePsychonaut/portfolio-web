@@ -1,0 +1,103 @@
+---
+// =============================================================================
+// [MODULE_NAME]: thesis.astro
+// [SYSTEM]: portfolio-web
+// [DOMAIN]: Web / Engineering Thesis & Active Lab Surface
+// [INTENT]: Publish LatiCore flagship notes and Agent-Native standards
+// [ARCHITECTURE]: Astro Static Zero-JS Page
+// [VISIBILITY]: public
+// =============================================================================
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import {
+  buildPersonJsonLd,
+  getPublicProfile,
+  getPublicProjects,
+  getPublicThesis,
+} from '../lib/content';
+
+const [profile, projects, thesisItems] = await Promise.all([
+  getPublicProfile(),
+  getPublicProjects(),
+  getPublicThesis(),
+]);
+
+const renderedThesis = await Promise.all(
+  thesisItems.map(async (item) => ({
+    item,
+    rendered: await item.render(),
+  }))
+);
+
+const personJsonLd = buildPersonJsonLd(profile, projects);
+---
+
+<BaseLayout
+  title={`Engineering Thesis & Active Lab — ${profile.name}`}
+  description="LatiCore context engineering engine, Fail-Closed privacy governance, Zig mechanical auditing, and dual-surface web design."
+  profile={profile}
+  currentPath="/thesis/"
+  jsonLd={personJsonLd}
+>
+  <section class="hero" aria-labelledby="thesis-heading">
+    <div class="container">
+      <p class="eyebrow">Active Lab &amp; Systems Standards // {profile.moniker}</p>
+      <h1 id="thesis-heading">Engineering Thesis &amp; Active Lab</h1>
+      <p class="hero-sub">
+        Context Engineering, Fail-Closed governance, and deterministic dual-surface systems.
+      </p>
+      <p>{profile.editorialStance}</p>
+
+      <ArchitectureDiagram variant="dual-surface" />
+    </div>
+  </section>
+
+  {
+    renderedThesis.map(({ item, rendered }) => {
+      const { Content } = rendered;
+      return (
+        <section id={item.slug} class="section" aria-labelledby={`heading-${item.slug}`}>
+          <div class="container">
+            <div class="section-header">
+              <div class="card-meta" style="justify-content: flex-start;">
+                <span class="badge badge-signal">{item.data.statusBadge}</span>
+              </div>
+              <h2 id={`heading-${item.slug}`}>{item.data.title}</h2>
+              <p>{item.data.summary}</p>
+              <ul class="tag-list" aria-label="Thesis tags">
+                {item.data.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </div>
+
+            <div class="prose">
+              <Content />
+            </div>
+
+            {item.data.phaseHook && (
+              <div class="card" style="margin-top: var(--space-5); max-width: var(--measure);">
+                <span class="eyebrow">Reserved Agent Interface Hook</span>
+                <p style="margin-bottom: 0;">{item.data.phaseHook}</p>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="section" aria-labelledby="thesis-nav-heading">
+    <div class="container">
+      <h2 id="thesis-nav-heading">Inspect Synchronized Surfaces</h2>
+      <p>
+        This page and the machine endpoints below compile from the same typed Astro Content
+        Collections.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/#case-studies">View Audited Case Studies</a>
+        <a class="btn btn-mono" href="/llms.txt">/llms.txt</a>
+        <a class="btn btn-mono" href="/llms-full.txt">/llms-full.txt</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

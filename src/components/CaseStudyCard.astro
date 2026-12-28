@@ -1,0 +1,48 @@
+---
+// =============================================================================
+// [MODULE_NAME]: CaseStudyCard.astro
+// [SYSTEM]: portfolio-web
+// [DOMAIN]: Web / Project Summary Presentation
+// [INTENT]: Render scannable, verifiable case study cards from typed collections
+// [ARCHITECTURE]: Astro Zero-JS Component
+// [VISIBILITY]: public
+// =============================================================================
+
+import type { ProjectEntry } from '../lib/content';
+
+export interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+const indexLabel = String(project.data.order).padStart(2, '0');
+---
+
+<article class="card">
+  <div class="card-meta">
+    <span class="index-num">CASE STUDY {indexLabel}</span>
+    <span class="badge">{project.data.statusBadge}</span>
+  </div>
+
+  <div>
+    <h3>
+      <a href={`/projects/${project.slug}/`}>{project.data.title}</a>
+    </h3>
+    <p>{project.data.context}</p>
+    <p>{project.data.summary}</p>
+  </div>
+
+  <ul class="metrics-list" aria-label="Verified engineering metrics">
+    {project.data.metrics.slice(0, 4).map((metric) => <li>{metric}</li>)}
+  </ul>
+
+  <ul class="tag-list" aria-label="Technology stack">
+    {project.data.stack.map((tech) => <li>{tech}</li>)}
+  </ul>
+
+  <div>
+    <a class="btn btn-secondary" href={`/projects/${project.slug}/`}>
+      Inspect Architecture &rarr;
+    </a>
+  </div>
+</article>
