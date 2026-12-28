@@ -24,7 +24,8 @@ highlights:
     summary: "Live bidirectional connection to the Gemini Multimodal Live API with tool calling; live conversational stability remained experimental within the 83-hour constraint."
   - name: "Origin of Agentic Governance"
     summary: "Manually coordinating 3 separate AI agent roles (Director, Code, QA) exposed context drift and protocol friction, directly motivating structured AGENTS.md contracts, modular SKILL.md specs, and LatiCore."
-artifactsNote: "Public repository, YouTube demo, and LinkedIn sprint retrospective are scheduled for direct linking once canonical public URLs are registered."
+repoUrl: "https://github.com/MediaePsychonaut/musai-live-muse/tree/main/docs"
+artifactsNote: "Public technical documentation and architecture specs are live in the GitHub repository above."
 ---
 
 ## Competition Context

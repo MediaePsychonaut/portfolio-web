@@ -32,11 +32,10 @@ const profileCollection = defineCollection({
       education: z.string().min(1),
       languages: z.array(z.string().min(1)).min(1),
       email: z.string().email(),
-      githubUrl: z.string().url().optional(),
-      linkedinUrl: z.string().url().optional(),
-      cvUrl: z.string().min(1).optional(),
-      cvRequestNote: z.string().min(1),
-      mcpPhaseNotice: z.string().min(1),
+      githubUrl: z.string().url(),
+      linkedinUrl: z.string().url(),
+      cvUrl: z.string().startsWith('/'),
+      mcpNotice: z.string().min(1),
       barbellPillars: z
         .array(
           z
@@ -98,7 +97,7 @@ const thesisCollection = defineCollection({
       statusBadge: z.string().min(1),
       summary: z.string().min(1),
       tags: z.array(z.string().min(1)).min(1),
-      phaseHook: z.string().min(1).optional(),
+      roadmapHook: z.string().min(1).optional(),
     })
     .strict(),
 });

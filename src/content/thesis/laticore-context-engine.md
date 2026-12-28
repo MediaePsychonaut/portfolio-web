@@ -11,7 +11,7 @@ tags:
   - "Fail-Closed Privacy"
   - "MCP"
   - "Decision Traces"
-phaseHook: "Phase 1.1 Reserved Hook: Public read-only MCP server backed by public_lattice.db."
+roadmapHook: "LatiCore Public MCP (Planned): upcoming public read-only MCP server backed by public_lattice.db."
 ---
 
 ### Core Architecture
@@ -22,6 +22,6 @@ phaseHook: "Phase 1.1 Reserved Hook: Public read-only MCP server backed by publi
 - **Decision Traces (`decision_traces`):** Structured architectural judgment records enabling offline *Hill Climbing* on engineering decisions over time.
 - **Schema-Level Fail-Closed Privacy:** Every node enforces `visibility: private | public` at the schema boundary so private specifications and sanitized operational notes can never leak into public exports.
 
-### Phase 1.1 — Public Read-Only MCP Surface
+### Upcoming Public MCP Surface
 
-This portfolio reserves an agent-discovery hook in `/llms.txt` for the upcoming **Phase 1.1 public read-only MCP server** (`public_lattice.db`), allowing external developer agents and technical evaluators to query verified public architectural nodes directly.
+This portfolio reserves an agent-discovery hook in `/llms.txt` for **LatiCore Public MCP (Planned)** (`public_lattice.db`), allowing external developer agents and technical evaluators to query verified public architectural nodes directly over a read-only Model Context Protocol interface.

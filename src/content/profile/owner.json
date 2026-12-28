@@ -6,18 +6,20 @@
   "subHeadline": "Systems & Applied AI Engineer — Context Engineering, Local-First Architecture & Production Operations.",
   "valueProposition": "I bridge messy operational reality and reliable software. I design data platforms, local-first applications, and AI-assisted engineering workflows governed by strict architecture and automated testing.",
   "positioningThesis": "Systems & Applied AI Engineer with a Forward-Deployed approach—specializing in Context Engineering, agentic software governance, local-first architectures, and turning messy operational workflows into reliable, tested production systems.",
-  "editorialStance": "Dry, architecture-first engineering grounded in verifiable ownership, Fail-Closed privacy boundaries, and automated testing.",
+  "editorialStance": "Dry, architecture-first engineering grounded in verifiable ownership, Fail-Closed privacy boundaries, and deterministic verification.",
   "bio": "Systems-minded engineer and Data Science Engineering student (Universidad del Valle de México — 7th Quarter, expected graduation 2027). Bilingual (English/Spanish) with cross-border communication experience. Focused on building durable, auditable software where AI acts as a disciplined engineering multiplier.",
   "education": "Data Science Engineering, Universidad del Valle de México (7th Quarter, expected graduation 2027)",
   "languages": ["English", "Spanish"],
   "email": "mauriciosantamari@gmail.com",
-  "cvRequestNote": "Curriculum Vitae (PDF) available directly on email request.",
-  "mcpPhaseNotice": "Reserved for Phase 1.1: public read-only MCP server backed by LatiCore (public_lattice.db), exposing structured architecture nodes and engineering decision traces.",
+  "githubUrl": "https://github.com/MediaePsychonaut",
+  "linkedinUrl": "https://www.linkedin.com/in/mauricio-santamar%C3%ADa-lango/",
+  "cvUrl": "/CV_Mauricio_Santamaria_Lango.pdf",
+  "mcpNotice": "LatiCore Public MCP (Planned): upcoming public read-only MCP server backed by public_lattice.db, exposing structured architecture nodes and engineering decision traces.",
   "barbellPillars": [
     {
       "engine": "Engine 1 — Forward-Deployed Operations",
       "title": "Production Data, ERP & Operational Control",
-      "focus": "Turning fragmented multi-site operations into unified data lakes, modernized ERP rollouts, and auditable local-first operational workflows verified by automated tests."
+      "focus": "Turning fragmented multi-site operations into unified data lakes, modernized ERP rollouts, and auditable local-first operational workflows verified by deterministic automated test suites."
     },
     {
       "engine": "Engine 2 — Sovereign Systems & Agentic Harness",

@@ -26,7 +26,9 @@ const indexLabel = String(project.data.order).padStart(2, '0');
 
   <div>
     <h3>
-      <a href={`/projects/${project.slug}/`}>{project.data.title}</a>
+      <a class="card-title-link" href={`/projects/${project.slug}/`}>
+        {project.data.title}
+      </a>
     </h3>
     <p>{project.data.context}</p>
     <p>{project.data.summary}</p>
@@ -40,9 +42,21 @@ const indexLabel = String(project.data.order).padStart(2, '0');
     {project.data.stack.map((tech) => <li>{tech}</li>)}
   </ul>
 
-  <div>
+  <div class="card-actions">
     <a class="btn btn-secondary" href={`/projects/${project.slug}/`}>
       Inspect Architecture &rarr;
     </a>
+    {
+      project.data.repoUrl && (
+        <a
+          class="btn btn-mono"
+          href={project.data.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Repository
+        </a>
+      )
+    }
   </div>
 </article>

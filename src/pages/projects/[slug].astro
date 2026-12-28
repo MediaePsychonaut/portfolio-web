@@ -72,17 +72,32 @@ const indexLabel = String(project.data.order).padStart(2, '0');
           (project.data.repoUrl || project.data.demoUrl || project.data.articleUrl) && (
             <div class="hero-actions">
               {project.data.repoUrl && (
-                <a class="btn btn-primary" href={project.data.repoUrl} rel="noopener noreferrer">
+                <a
+                  class="btn btn-primary"
+                  href={project.data.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   GitHub Repository
                 </a>
               )}
               {project.data.demoUrl && (
-                <a class="btn btn-secondary" href={project.data.demoUrl} rel="noopener noreferrer">
+                <a
+                  class="btn btn-secondary"
+                  href={project.data.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Video Demo
                 </a>
               )}
               {project.data.articleUrl && (
-                <a class="btn btn-secondary" href={project.data.articleUrl} rel="noopener noreferrer">
+                <a
+                  class="btn btn-secondary"
+                  href={project.data.articleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Sprint Retrospective
                 </a>
               )}

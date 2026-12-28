@@ -21,7 +21,33 @@ export interface Props {
 }
 
 const { title, description, profile, currentPath, jsonLd } = Astro.props;
-const structuredData = JSON.stringify(jsonLd);
+
+const basePersonJsonLd: JsonLdObject = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.moniker,
+  jobTitle: 'Systems & Applied AI Engineer',
+  description: profile.positioningThesis,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.githubUrl, profile.linkedinUrl],
+};
+
+const normalizedJsonLd: readonly JsonLdObject[] = Array.isArray(jsonLd)
+  ? jsonLd
+  : [jsonLd];
+
+const hasPersonSchema = normalizedJsonLd.some(
+  (entry) => entry['@type'] === 'Person'
+);
+
+const finalJsonLd = hasPersonSchema
+  ? normalizedJsonLd
+  : [basePersonJsonLd, ...normalizedJsonLd];
+
+const structuredData = JSON.stringify(
+  finalJsonLd.length === 1 ? finalJsonLd[0] : finalJsonLd
+);
 ---
 
 <!doctype html>
@@ -96,7 +122,10 @@ const structuredData = JSON.stringify(jsonLd);
         <p class="footer-note">
           {profile.name} ({profile.moniker}) &middot; Dual-Surface Static Build &middot; 0 KB Client JS
         </p>
-        <div class="footer-links" aria-label="Agent-native endpoints">
+        <div class="footer-links" aria-label="Agent-native endpoints and profiles">
+          <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={profile.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer">CV (PDF)</a>
           <a href="/llms.txt">/llms.txt</a>
           <a href="/llms-full.txt">/llms-full.txt</a>
           <a href="/api/profile.json">/api/profile.json</a>

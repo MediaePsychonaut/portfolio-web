@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Agent-Native Discovery Manifest
+# https://llmstxt.org/
+# Manifest: /llms.txt
+# Full Dossier: /llms-full.txt
+# Structured JSON: /api/profile.json, /api/projects.json

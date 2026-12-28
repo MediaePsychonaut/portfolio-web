@@ -53,9 +53,7 @@ export function buildPersonJsonLd(
   profile: ProfileEntry['data'],
   projects: readonly ProjectEntry[]
 ): JsonLdObject {
-  const sameAs: string[] = [];
-  if (profile.githubUrl) sameAs.push(profile.githubUrl);
-  if (profile.linkedinUrl) sameAs.push(profile.linkedinUrl);
+  const sameAs: readonly string[] = [profile.githubUrl, profile.linkedinUrl];
 
   const knowledgeAreas = Array.from(
     new Set([
@@ -81,7 +79,7 @@ export function buildPersonJsonLd(
     },
     knowsLanguage: profile.languages,
     knowsAbout: knowledgeAreas,
-    ...(sameAs.length > 0 ? { sameAs } : {}),
+    sameAs,
   };
 }
 
@@ -103,6 +101,7 @@ export function buildProjectJsonLd(
       '@type': 'Person',
       name: profile.name,
       alternateName: profile.moniker,
+      sameAs: [profile.githubUrl, profile.linkedinUrl],
     },
     keywords: project.data.stack.join(', '),
     ...(project.data.repoUrl ? { codeRepository: project.data.repoUrl } : {}),
@@ -124,14 +123,15 @@ export function formatLlmsSummary(
     `- Summary: ${profile.valueProposition}`,
     `- Education: ${profile.education}`,
     `- Languages: ${profile.languages.join(', ')}`,
-    `- Public Contact: ${profile.email}`,
-    ...(profile.githubUrl ? [`- GitHub: ${profile.githubUrl}`] : []),
-    ...(profile.linkedinUrl ? [`- LinkedIn: ${profile.linkedinUrl}`] : []),
-    `- CV Policy: ${profile.cvRequestNote}`,
+    `- Email: ${profile.email}`,
+    `- GitHub: ${profile.githubUrl}`,
+    `- LinkedIn: ${profile.linkedinUrl}`,
+    `- Curriculum Vitae (PDF): [Download CV (PDF)](${profile.cvUrl})`,
     '',
     '## Human & Machine Surfaces',
     '- [Home](/): Hero, curated case studies, Barbell profile, and contact.',
     '- [Engineering Thesis & Active Lab](/thesis/): LatiCore context engine and Agent-Native engineering principles.',
+    `- [Download CV (PDF)](${profile.cvUrl}): Direct static PDF resume.`,
     '- [Full Agent Dossier](/llms-full.txt): Complete plain-text compilation of all public case studies and thesis notes.',
     '- [Structured Profile JSON](/api/profile.json): Read-only machine-readable identity and Barbell profile.',
     '- [Structured Projects JSON](/api/projects.json): Read-only machine-readable case studies, verified metrics, and stacks.',
@@ -139,17 +139,18 @@ export function formatLlmsSummary(
     '## Audited Systems & Case Studies',
     ...projects.map(
       (project) =>
-        `- [${project.data.title}](/projects/${project.slug}/): (${project.data.statusBadge}) ${project.data.summary}`
+        `- [${project.data.title}](/projects/${project.slug}/): (${project.data.statusBadge}) ${project.data.summary}${project.data.repoUrl ? ` [Repository](${project.data.repoUrl})` : ''}`
     ),
     '',
     '## Engineering Thesis & Active Lab',
     ...thesisItems.map(
-      (item) => `- [${item.data.title}](/thesis/#${item.slug}): (${item.data.statusBadge}) ${item.data.summary}`
+      (item) =>
+        `- [${item.data.title}](/thesis/#${item.slug}): (${item.data.statusBadge}) ${item.data.summary}`
     ),
     '',
-    '## Phase 1.1 Reserved MCP Interface',
-    `- Status: Reserved (Phase 1.1 roadmap)`,
-    `- Specification: ${profile.mcpPhaseNotice}`,
+    '## Upcoming Public MCP',
+    '- Status: LatiCore Public MCP (Planned)',
+    `- Specification: ${profile.mcpNotice}`,
     '',
     '## Privacy & Defensibility Policy',
     '- Fail-Closed Compilation: Every published artifact is validated against visibility === "public" at build time.',
@@ -178,9 +179,9 @@ export function formatLlmsFull(
     `- Education: ${profile.education}`,
     `- Languages: ${profile.languages.join(', ')}`,
     `- Email: ${profile.email}`,
-    ...(profile.githubUrl ? [`- GitHub: ${profile.githubUrl}`] : []),
-    ...(profile.linkedinUrl ? [`- LinkedIn: ${profile.linkedinUrl}`] : []),
-    `- CV Access: ${profile.cvRequestNote}`,
+    `- GitHub: ${profile.githubUrl}`,
+    `- LinkedIn: ${profile.linkedinUrl}`,
+    `- Download CV (PDF): ${profile.cvUrl}`,
     '',
     '### Barbell Engineering Pillars',
     ...profile.barbellPillars.map(
@@ -228,7 +229,9 @@ export function formatLlmsFull(
       `- Anchor: /thesis/#${item.slug}`,
       `- Status: ${item.data.statusBadge}`,
       `- Tags: ${item.data.tags.join(', ')}`,
-      ...(item.data.phaseHook ? [`- Roadmap Hook: ${item.data.phaseHook}`] : []),
+      ...(item.data.roadmapHook
+        ? [`- Upcoming Public MCP: ${item.data.roadmapHook}`]
+        : []),
       '',
       item.body.trim(),
       ''
@@ -236,12 +239,13 @@ export function formatLlmsFull(
   }
 
   sections.push(
-    '## 4. Machine Endpoints & Phase 1.1 MCP Hook',
+    '## 4. Machine Endpoints & Upcoming Public MCP',
     '- Discovery Manifest: /llms.txt',
     '- Complete Dossier: /llms-full.txt',
     '- Profile JSON: /api/profile.json',
     '- Projects JSON: /api/projects.json',
-    `- MCP Notice: ${profile.mcpPhaseNotice}`,
+    `- Direct CV (PDF): ${profile.cvUrl}`,
+    `- Upcoming Public MCP: ${profile.mcpNotice}`,
     ''
   );
 

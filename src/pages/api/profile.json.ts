@@ -32,10 +32,9 @@ export const GET: APIRoute = async () => {
     },
     contact: {
       email: profile.email,
-      ...(profile.githubUrl ? { githubUrl: profile.githubUrl } : {}),
-      ...(profile.linkedinUrl ? { linkedinUrl: profile.linkedinUrl } : {}),
-      ...(profile.cvUrl ? { cvUrl: profile.cvUrl } : {}),
-      cvRequestNote: profile.cvRequestNote,
+      githubUrl: profile.githubUrl,
+      linkedinUrl: profile.linkedinUrl,
+      cvUrl: profile.cvUrl,
     },
     barbellPillars: profile.barbellPillars,
     activeLabAndThesis: thesisItems.map((item) => ({
@@ -45,13 +44,14 @@ export const GET: APIRoute = async () => {
       statusBadge: item.data.statusBadge,
       summary: item.data.summary,
       tags: item.data.tags,
-      ...(item.data.phaseHook ? { phaseHook: item.data.phaseHook } : {}),
+      ...(item.data.roadmapHook ? { roadmapHook: item.data.roadmapHook } : {}),
     })),
     agentSurfaces: {
       llmsTxt: '/llms.txt',
       llmsFullTxt: '/llms-full.txt',
       projectsJson: '/api/projects.json',
-      mcpPhaseNotice: profile.mcpPhaseNotice,
+      cvPdf: profile.cvUrl,
+      upcomingPublicMcp: profile.mcpNotice,
     },
   };
 
